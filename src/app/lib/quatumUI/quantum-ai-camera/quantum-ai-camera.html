@@ -4,4 +4,5 @@
     <canvas #webCamCanvas style="display: none;" [width]="width()" [height]="height()"></canvas>
     <canvas #webOverlayCanvas [width]="width()" [height]="height()"></canvas>
     <button class="btn btn-sm btm-primary" (click)="sendImage()">send</button>
+    {{this.detectedPersons()}}
 </div>

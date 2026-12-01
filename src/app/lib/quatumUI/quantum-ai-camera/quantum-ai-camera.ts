@@ -9,6 +9,7 @@ import {
   OnDestroy,
   OnInit,
   output,
+  signal,
   ViewChild,
 } from "@angular/core";
 import {
@@ -37,6 +38,8 @@ export class QuantumAiCamera implements OnInit, AfterViewInit, OnDestroy {
 
   onEvent = output<ContextMesssage>();
 
+  detectedPersons = signal<string>("");
+
   private ctx!: CanvasRenderingContext2D;
   private overlayCtx!: CanvasRenderingContext2D;
   private stream?: MediaStream;
@@ -55,6 +58,10 @@ export class QuantumAiCamera implements OnInit, AfterViewInit, OnDestroy {
       }
 
       if ((eventData.type = ContextMesssageContextType.OBJECT_DETECTION)) {
+        if (eventData.data) {
+          // hack #TODO, using data to pass person detected or face regonition
+          this.detectedPersons.set(eventData.data);
+        }
         const response: YoloResponse = JSON.parse(eventData.response);
         console.dir(response);
         console.log("objects identified");
